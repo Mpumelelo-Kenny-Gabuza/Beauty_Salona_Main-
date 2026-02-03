@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Waxing Services | Epitome Beauty Salon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ICONS & CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <nav>
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <div>Epitome <span>Beauty</span></div>
+        <div>Salone</div>
+      </a>
+
+      <ul class="navlist">
+        <li><a href="index.html">home</a></li>
+        <li><a href="about.html">about</a></li>
+        <li><a href="services.html">services</a></li>
+         <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="blog.html">blog</a></li>
+        <li><a href="Contact.html">contact</a></li>
+        <li><a href="appointment.html" class="active">Appointment</a></li>
+      </ul>
+
+      <div class="nav-icons">
+        <div class="menu-btn">
+          <span class="lnr lnr-menu"></span>
+        </div>
+        <span class="lnr lnr-heart"></span>
+        <span class="lnr lnr-cart"></span>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= APPOINTMENT ================= -->
+<section class="appointment" id="appointment">
+  <div class="section-title">
+    <h2>Book Appointment</h2>
+  </div>
+
+  <div class="appointment-wrapper">
+
+    <!-- ===== FORM ===== -->
+    <div class="appointment-form">
+      <form>
+        <div class="form-grid">
+
+          <input type="text" class="form-control" placeholder="Your Name" required>
+          <input type="email" class="form-control" placeholder="Your Email" required>
+          <input type="tel" class="form-control" placeholder="Your Phone Number" required>
+
+          <!-- MAIN SERVICE DROPDOWN -->
+          <select class="form-control" id="service" onchange="showSubServices()" required>
+            <option disabled selected>Select Service</option>
+            <option value="nails">Nails</option>
+            <option value="waxing">Waxing Ladies</option>
+            <option value="lashes">Lashes</option>
+            <option value="others">Others</option>
+          </select>
+
+          <!-- SUB-SERVICE DROPDOWN (ADDED) -->
+          <select class="form-control" id="subService" multiple style="display:none;">
+          </select>
+
+          <input type="date" class="form-control" required>
+
+          <select class="form-control" required>
+            <option disabled selected>Preferred Time</option>
+            <option>09:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>01:00 PM</option>
+            <option>02:00 PM</option>
+            <option>03:00 PM</option>
+            <option>04:00 PM</option>
+            <option>05:00 PM</option>
+          </select>
+
+          <textarea class="form-control full-width" placeholder="Additional Notes"></textarea>
+
+          <small class="full-width" style="color:#777; text-align:center;">
+            Hold <b>Ctrl</b> (Windows) or <b>Cmd</b> (Mac) to select multiple services
+          </small>
+
+          <div class="full-width" style="text-align:center;">
+            <button type="submit" class="btn-book">Book Appointment</button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+
+    <!-- ===== CONTACT INFO ===== -->
+    <div class="contact-info">
+      <h3>Contact Info</h3>
+
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-text">
+          <h5>Our Location</h5>
+          <p>89 Republic Road, Randburg,<br>Gauteng, 2194</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+        <div class="contact-text">
+          <h5>Phone Number</h5>
+          <p>073 020 6525<br>078 962 0727</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contact-text">
+          <h5>Email Address</h5>
+          <p>senzongwenya2016@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <div class="contact-text">
+          <h5>Opening Hours</h5>
+          <p>Monday – Friday : 9am – 7pm<br>
+             Saturday : 9am – 5pm<br>
+             Sunday : 10am – 4pm</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container footer-container">
+    <div class="box">
+      <a href="#home" class="logo">
+        <div>Epitome <span>Beauty</span></div>
+        <div>Salone</div>
+      </a>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+    </div>
+
+    <div class="box">
+      <h4>Quick Links</h4>
+      <ul class="footer-nav">
+        <li><a href="index.html">home</a></li>
+        <li><a href="about.html">about</a></li>
+        <li><a href="services.html">services</a></li>
+        <li><a href="blog.html">blog</a></li>
+        <li><a href="Contact.html">contact</a></li>
+        <li><a href="appointment.html" class="active">Appointment</a></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h4>Newsletter</h4>
+      <p>Stay updated with our latest products and news</p>
+      <form class="newsletter">
+        <input type="email" placeholder="Enter Email">
+        <button type="submit" class="btn">
+          <span class="lnr lnr-arrow-right"></span>
+        </button>
+      </form>
+    </div>
+
+    <div class="box">
+      <h4>Follow Us</h4>
+      <p>Follow us on social media platforms</p>
+      <div class="social">
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-tiktok"></i>
+        <i class="fa-brands fa-linkedin"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+function showSubServices() {
+  const service = document.getElementById("service").value;
+  const subService = document.getElementById("subService");
+
+  const services = {
+    nails: [
+      "Acrylic Tips – R390",
+      "Overlay – R350",
+      "Gel Toes – R250",
+      "Gel soak off – R55",
+      "Gel overlay / Rubber base – R300"
+    ],
+    waxing: [
+      "Upper Lip / Chin – R90",
+      "Ear / Nose – R90",
+      "Eyebrows – R120",
+      "Under Arm – R150",
+      "Bikini – R300",
+      "Brazilian – R350",
+      "Hollywood – R350"
+    ],
+    lashes: [
+      "Cluster Fill – R300",
+      "Cluster Lashes – R350",
+      "Eyelash Removal – R120",
+      "Classic Individual Lashes – R450",
+      "Classic Lashes Fill – R350"
+    ],
+    others: [
+      "Gel Toes + Pedi – R410",
+      "Plain Manicure – R250",
+      "Male Pedicure – R350",
+      "Paraffin Wax – R120"
+    ]
+  };
+
+  if (!services[service]) return;
+
+  subService.style.display = "block";
+  subService.innerHTML = "";
+
+  services[service].forEach(item => {
+    const option = document.createElement("option");
+    option.text = item;
+    subService.add(option);
+  });
+}
+</script>
+
+</body>
+</html>
