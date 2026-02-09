@@ -17,8 +17,7 @@
     <nav>
          <div class="container nav-container">
            <a href="#home" class="logo">
-              <div>Epitome <span>Beauty </span></div>
-              <div>Salone</div>
+              <img src="images/logo_pic.jpeg" alt="Epitome Beauty Salon Logo">
            </a>
       <ul class="navlist">
         <li><a href="index.html">home</a></li>
@@ -45,15 +44,23 @@
         <div class="title">
           <h2>Get In Touch</h2>
         </div>
-        <form action="" class="contact-form">
-          <div class="form-name">
-              <input type="text" name="name" placeholder="Enter Your Name">
-              <input type="email" name="email" id=""  placeholder="Enter Your Email">
-          </div>
-          <input type="text" name="subject" placeholder="Subject">
-          <textarea name="Message" id="" cols="30" rows="10" placeholder="Enter Your Message"></textarea>
-          <button class="btn">Send Message <span></span></button>
-        </form>
+
+       <form action="https://formsubmit.co/ katlehoedward1@gmail.com" method="POST" class="contact-form">
+            <div class="form-name">
+                <input type="text" name="name" placeholder="Enter Your Name" required>
+                <input type="email" name="email" placeholder="Enter Your Email" required>
+            </div>
+            <input type="text" name="subject" placeholder="Subject" required>
+            <textarea name="message" cols="30" rows="10" placeholder="Enter Your Message" required></textarea>
+
+            <!-- FormSubmit hidden fields -->
+            <input type="hidden" name="_next" value="thankyou.html">
+            <input type="hidden" name="_captcha" value="false">
+
+            <button type="submit" class="btn">Send Message <span></span></button>
+          </form>
+
+
        </div>
 
 
@@ -95,11 +102,11 @@
      <footer>
         <div class="container footer-container">
             <div class="box">
-              <a href="#home" class="logo">
-                 <div>Epitome <span>Beauty </span></div>
-                 <div>Salone</div>
-              </a>
-               <P>Lorem ipsum dolor sit amet consectetur adipisicing elit.</P>
+            <a href="#home" class="footer-logo">
+               <img src="images/logo_pic.jpeg" alt="Epitome Beauty Salon Logo">
+            </a>
+
+               <P>Beauty. Elegance. You. We create looks that make you feel confident every day.</P>
             </div>
             <div class="box">
                 <h4>Quick Links</h4>
@@ -120,7 +127,7 @@
                     <button type="submit" class="btn"><span class="lnr lnr-arrow-right"></span></button>
                 </form>
             </div>
-<div class="box">
+              <div class="box">
                <h4>Follow Us</h4>
                <p>Follow us on social media platforms</p>
                 <div class="social">
