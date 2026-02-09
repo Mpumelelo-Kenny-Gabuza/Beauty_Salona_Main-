@@ -126,7 +126,7 @@ section h2{
 /*NAV BAR */
 
 nav{
-    background: var(--color-text);
+           background: linear-gradient(90deg, #0f0f0f, #1a1a1a);
     color: var(--color-primary) !important;
         position: fixed;
     top: 0;
@@ -137,9 +137,10 @@ nav{
     box-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
 .logo{
-    color: var(--color-primary);
-    padding: 1rem 0;
-
+display: flex;
+    align-items: center;
+    padding: 5px 20px;   /* adds horizontal presence */
+    background-color: #121212; /* same as navbar */
 }
 .logo div:first-child{
     font-size: 700;
@@ -233,42 +234,69 @@ nav .navlist li a{
                   HOME
 ================================================== */
 
+
+
+
+
 .home{
     padding: 0;
 }
-.home .slide1{
-    background: url(images/bg.png);
-    background-position: center;
-    background-size: cover;
+.slide-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     height: 100vh;
-    width: 100%;
+    padding: 0 5%;
+    background: linear-gradient(135deg, #f8e7df, #f3d6cc);
 }
-.home .slide2{
-    background: url(images/bg1.png);
-    background-position: center;
-    background-size: cover;
-    height: 100vh;
-    width: 100%;
+/* .content {
+    flex: 1;
+    max-width: 600px;
+} */
+
+.slide-image {
+    flex: 1;
+    display: flex;
+    justify-content: right;
 }
+
+.slide-image img {
+    width: 100%;
+    max-width: 700px;   /* Controls size */
+     height: auto;
+    object-fit: cover;
+     border-radius: 30px;                  /* smooth corners */
+    border: 8px solid #ffffff;
+    filter: drop-shadow(0 25px 45px rgba(0,0,0,0.15));
+}
+@media (max-width: 768px) {
+    .slide-image img {
+        max-width: 320px;
+        border-radius: 20px;
+    }
+}
+
 .home .swiper-slide{
     position: relative;
 
 }
 .home .swiper-slide .content{
-    position: absolute;
-    transform: translate(20%, 50%);
+     position: absolute;
+    top: 35%;              /* controls vertical position */
+    left: 10%;             /* controls horizontal position */
+    transform: translateY(-35%);
     max-width: 550px;
 }
 .home h1{
     font-size: 3.5rem;
     text-transform: capitalize;
     font-weight: 800;
-    color: var(--color-primary);
+    color:black;
 }
 
 .home .content p{
     margin: 2rem 0 1rem;
-    color: #eee;
+    color: black;
 }
 .home .home-search input{
     height: 4rem;
@@ -1618,4 +1646,21 @@ textarea.form-control {
 
 .suggestions-list div:hover {
     background-color: #f0f0f0;
+}
+
+
+ /* =======================================
+           cheking
+ ========================================= */
+ .logo img {
+height: 75px;
+width: auto;
+    transform: scaleX(2);
+    background: transparent;
+}
+.footer-logo img {
+    height: 150px;  /* bigger for branding */
+    width: auto;
+    margin-bottom: 15px;
+   
 }
