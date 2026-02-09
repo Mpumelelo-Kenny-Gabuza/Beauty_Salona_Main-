@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body> 
 
   <!-- HEADER / NAV -->
   <header>
@@ -45,7 +45,7 @@
     <div class="container services-container">
 
         <!-- first SERVICES  -->
-       <div class="col service-card">
+       <div class="col service-card" data-service="nails acrylic gel pedicure" >
          <img src="images/nails_service1.jpg" alt="">
          <div class="info">
             <h4>Nails Service</h4>
@@ -55,7 +55,7 @@
         </div>
 
          <!-- second SERVICES-->
-       <div class="col">
+       <div class="col" data-service="waxing ladies smooth flawless skin">
          <div class="info">
           <h4>Waxing Ladies</h4>
           <p>Smooth, flawless skin with our professional waxing treatments for all areas</p>
@@ -65,7 +65,7 @@
       </div>
 
          <!-- third SERVICES -->
-       <div class="col">
+       <div class="col" data-service="lashes eyelash extensions fills">
         <img src="images/lashes2.jpg" alt="">
         <div class="info">
           <h4>LASHES</h4>
@@ -74,12 +74,12 @@
         </div>
       </div>
 
-       <div class="col">
+       <div class="col" data-service="additional nail manicure pedicure nail art">
          <div class="info">
           <h4>Additional Nail Services</h4>
           <p>Complete nail care and artistic touches, including manicures, 
             pedicures, nail art, and fixes.</p>
-          <a href="Additional Nail Services.html" class="book-btn">View Details</a>
+          <a href="additional-nail-services.html" class="book-btn">View Details</a>
         </div>
         <img src="images/nails_service1.jpg" alt="">
       </div>
@@ -97,6 +97,7 @@
               </a>
                <P>Lorem ipsum dolor sit amet consectetur adipisicing elit.</P>
             </div>
+
             <div class="box">
                 <h4>Quick Links</h4>
                     <ul class="footer-nav">
@@ -108,6 +109,7 @@
                         <li><a href="appointment.html">Appointment</a></li>
                     </ul>
             </div>
+
             <div class="box">
                 <h4>News Letter</h4>
                 <P>Stay updated with our latest products and News</P>
@@ -118,17 +120,76 @@
             </div>
 
             <div class="box">
-                <h4>Follow Us</h4>
-                <p>Follow us on social media platforms</p>
+               <h4>Follow Us</h4>
+               <p>Follow us on social media platforms</p>
                 <div class="social">
-                    <i class="fa-brands fa-instagram"></i>
-                    <i class="fa-brands fa-twitter"></i>
-                    <i class="fa-brands fa-tiktok"></i>
-                    <i class="fa-brands fa-linkedin"></i>
+                    <a href="https://www.instagram.com/epitome_beautysalon?igsh=MXFsbGxiZ2NzMTRjeQ%3D%3D&utm_source=qr" 
+                    target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" target="_blank">
+                        <i class="fa-brands fa-twitter"></i>
+                    </a>
+
+                    <a href="#" target="_blank">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+
+                    <a href="#" target="_blank">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
                 </div>
             </div>
         </div>
      </footer>
+     <div class="copyright">
+           <p>copyright &copy; 2026 all right reserved
+           <i class="fa-solid fa-heart"></i> by MFLIFI SOLUTIONS</p>
+       </div>
+
+       <!-- Filter services based on search query -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // get search query from URL
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get('q')?.trim().toLowerCase();
+
+    const services = document.querySelectorAll('.services .col');
+
+    if(query) {
+        let found = false;
+
+        services.forEach(service => {
+            const keywords = service.dataset.service.toLowerCase();
+
+            if(keywords.includes(query)) {
+                service.style.display = 'block';
+                if(!found) {
+                    service.scrollIntoView({behavior: 'smooth', block: 'center'});
+                    found = true;
+                    // optional highlight
+                    service.style.border = "2px solid #ff69b4";
+                    service.style.padding = "5px";
+                }
+            } else {
+                service.style.display = 'none';
+            }
+        });
+
+        if(!found) {
+            const container = document.querySelector('.services-container');
+            container.innerHTML = `<p style="text-align:center; font-size:18px; color:#555;">No services found for "${query}"</p>`;
+        }
+    } else {
+        // no search query → show all services
+        services.forEach(service => service.style.display = 'block');
+    }
+});
+</script>
+
+
+
 
 </body>
 </html>

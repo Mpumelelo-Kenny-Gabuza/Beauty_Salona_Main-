@@ -66,31 +66,31 @@
   <div class="services-grid">
 
     <!-- Nails / Waxing Services -->
-    <div class="service-card">
+    <div class="service-card" data-service="cluster fill lashes R300">
       <img src="images/cluster_fill Lashes.jpg" alt="Acrylic Tips">
       <h3>Cluster fill</h3>
       <p>R300</p>
     </div>
 
-    <div class="service-card">
+    <div class="service-card" data-service="cluster lashes R350">
       <img src="images/cluster.jpg" alt="Overlay">
       <h3>Cluster Lashes</h3>
       <p>R350</p>
     </div>
 
-    <div class="service-card">
+    <div class="service-card" data-service="eyelash removal R120" >
       <img src="images/lash_remove.jpg" alt="Under Arm">
       <h3>Eyelash Removal</h3>
       <p>R120</p>
     </div>
 
-    <div class="service-card">
+    <div class="service-card" data-service="classic individual lashes R450">
       <img src="images/classic.png" alt="Gel Toes">
       <h3>Classic individual lashes</h3>
       <p>R450</p>
     </div>
 
-    <div class="service-card">
+    <div class="service-card"  data-service="classic lashes fill R350">
       <img src="images/classic full.jpg" alt="Gel soak off">
       <h3>Classic lashes fill</h3>
       <p>R350 </p>
@@ -100,3 +100,41 @@
 
   <a href="appointment.html" class="book-btn">Book Appointment</a>
 </section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const params = new URLSearchParams(window.location.search);
+    let query = params.get('q');
+    if(!query) return;
+
+    query = query.trim().toLowerCase();
+    const cards = document.querySelectorAll('.service-card');
+
+    let found = false;
+
+    cards.forEach(card => {
+        const keywords = card.dataset.service.toLowerCase();
+        const queryWords = query.split(" ");
+
+        // check if all words in query exist in keywords
+        let match = queryWords.every(word => keywords.includes(word));
+
+        if(match) {
+            card.style.display = 'block';
+            if(!found) {
+                card.scrollIntoView({behavior: 'smooth', block: 'center'});
+                found = true;
+                card.style.border = "2px solid #ff69b4"; // highlight
+                card.style.padding = "5px";
+            }
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    if(!found) {
+        document.querySelector('.services-grid').innerHTML = `<p style="text-align:center;">No matching service found for "${query}"</p>`;
+    }
+});
+</script>
+

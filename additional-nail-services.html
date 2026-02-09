@@ -67,92 +67,92 @@
 
   <div class="services-grid">
 
-    <div class="service-card">
-      <img src="images/nails_service1.jpg" alt="Gel Toes + Pedi">
+    <div class="service-card" data-service="gel toes pedi 2 services R410">
+      <img src="images/Gel.jpg" alt="Gel Toes + Pedi">
       <h3>Gel Toes + Pedi (2 services)</h3>
       <p>R410</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service2.jpg" alt="Acrylic + Double Deep French Gel">
+    <div class="service-card" data-service="acrylic double deep french gel R500">
+      <img src="images/Acrylic Soak.jpg" alt="Acrylic + Double Deep French Gel">
       <h3>Acrylic + Double Deep French Gel</h3>
       <p>R500</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service3.jpg" alt="Acrylic Ombré Nails">
+    <div class="service-card"  data-service="acrylic ombré nails R450">
+      <img src="images/Ombré Nails.jpg" alt="Acrylic Ombré Nails">
       <h3>Acrylic Ombré Nails</h3>
       <p>R450</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service4.jpg" alt="French Gel">
+    <div class="service-card" data-service="french gel R350">
+      <img src="images/French Gel.jpg" alt="French Gel">
       <h3>French Gel</h3>
       <p>R350</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service5.jpg" alt="Plain Manicure">
+    <div class="service-card" data-service="plain manicure R250">
+      <img src="images/Plain Manicure.jpg" alt="Plain Manicure">
       <h3>Plain Manicure</h3>
       <p>R250</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service6.jpg" alt="Buff n Shine">
+    <div class="service-card"  data-service="buff n shine R120">
+      <img src="images/Buff n Shine.jpg" alt="Buff n Shine">
       <h3>Buff n Shine</h3>
       <p>R120</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service7.jpg" alt="Shape (Coffin, Stiletto, Almond)">
+    <div class="service-card" data-service="shape coffin stiletto almond R50">
+      <img src="images/Shape (Coffin, Stiletto, Almond).jpg" alt="Shape (Coffin, Stiletto, Almond)">
       <h3>Shape (Coffin, Stiletto, Almond)</h3>
       <p>R50</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service8.jpg" alt="Nail Fix">
+    <div class="service-card"  data-service="nail fix R50">
+      <img src="images/Nail Fix.jpg" alt="Nail Fix">
       <h3>Nail Fix</h3>
       <p>R50</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service9.jpg" alt="Nail Art">
+    <div class="service-card" data-service="nail art from R20">
+      <img src="images/Nail Art.jpg" alt="Nail Art">
       <h3>Nail Art</h3>
       <p>from R20</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service10.jpg" alt="Acrylic Soak">
+    <div class="service-card"  data-service="acrylic soak R110">
+      <img src="images/Acrylic Soak.jpg" alt="Acrylic Soak">
       <h3>Acrylic Soak</h3>
       <p>R110</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service11.jpg" alt="Removal of Poly Gel">
+    <div class="service-card" data-service="removal of poly gel R110">
+      <img src="images/Removal of Poly Gel.jpg" alt="Removal of Poly Gel">
       <h3>Removal of Poly Gel</h3>
       <p>R110</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service12.jpg" alt="Gel Soak">
+    <div class="service-card"  data-service="gel soak R90">
+      <img src="images/Gel Soak.jpg" alt="Gel Soak">
       <h3>Gel Soak</h3>
       <p>R90</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service13.jpg" alt="Male Pedicure">
+    <div class="service-card" data-service="male pedicure R350" >
+      <img src="images/male-pedicure.jpg" alt="Male Pedicure">
       <h3>Male Pedicure</h3>
       <p>R350</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service14.jpg" alt="Male Manicure">
+    <div class="service-card" data-service="male manicure R300" >
+      <img src="images/Male Manicure.jpg" alt="Male Manicure">
       <h3>Male Manicure</h3>
       <p>R300</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service15.jpg" alt="Paraffin Wax">
+    <div class="service-card"  data-service="paraffin wax R120">
+      <img src="images/Paraffin Wax.jpg" alt="Paraffin Wax">
       <h3>Paraffin Wax</h3>
       <p>R120</p>
     </div>
@@ -161,3 +161,39 @@
 
   <a href="appointment.html" class="book-btn">Book Appointment</a>
 </section>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const params = new URLSearchParams(window.location.search);
+    let query = params.get('q');
+    if(!query) return;
+
+    query = query.trim().toLowerCase();
+    const cards = document.querySelectorAll('.service-card');
+
+    let found = false;
+
+    cards.forEach(card => {
+        const keywords = card.dataset.service.toLowerCase();
+        const queryWords = query.split(" ");
+
+        let match = queryWords.every(word => keywords.includes(word));
+
+        if(match) {
+            card.style.display = 'block';
+            if(!found) {
+                card.scrollIntoView({behavior: 'smooth', block: 'center'});
+                found = true;
+                card.style.border = "2px solid #ff69b4"; // highlight
+                card.style.padding = "5px";
+            }
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    if(!found) {
+        document.querySelector('.services-grid').innerHTML = `<p style="text-align:center;">No matching service found for "${query}"</p>`;
+    }
+});
+</script>
+

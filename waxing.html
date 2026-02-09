@@ -66,62 +66,62 @@
   <div class="services-grid">
 
     <!-- Service Card -->
-      <div class="service-card">
-      <img src="images/nails_service1.jpg" alt="Leg Waxing">
+      <div class="service-card" data-service="face waxing R270">
+      <img src="images/face.jpg" alt="Leg Waxing">
       <h3>Face</h3>
       <p>R270</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service1.jpg" alt="Facial Waxing">
+    <div class="service-card" data-service="upper lip chin waxing R90">
+      <img src="images/Chin.jpg" alt="Facial Waxing">
       <h3>Upper Lip / Chin</h3>
       <p>R90</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/ladies-waxing.jpg" alt="Eyebrow Waxing">
+    <div class="service-card" data-service="eyebrows waxing R120">
+      <img src="images/eybrow.jpg" alt="Eyebrow Waxing">
       <h3>Eyebrows</h3>
       <p>R120</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service1.jpg"" alt="Underarm Waxing">
+    <div class="service-card" data-service="under arm waxing R150">
+      <img src="images/Under Arm.jpg" alt="Underarm Waxing">
       <h3>Under Arm</h3>
       <p>R150</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service1.jpg"" alt="Bikini Waxing">
+    <div class="service-card" data-service="bikini waxing R300">
+      <img src="images/Bikini.jpg" alt="Bikini Waxing">
       <h3>Bikini</h3>
       <p>R300</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service1.jpg"" alt="Brazilian Waxing">
+    <div class="service-card" data-service="brazilian waxing R350">
+      <img src="images/arm.jpg" alt="Brazilian Waxing">
       <h3>Brazilian</h3>
       <p>R350</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service1.jpg"" alt="Hollywood Waxing">
+    <div class="service-card"  data-service="hollywood waxing R350">
+      <img src="images/Hollywood.jpg" alt="Hollywood Waxing">
       <h3>Hollywood</h3>
       <p>R350</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service1.jpg" alt="Arm Waxing">
+    <div class="service-card" data-service="arms half full waxing R180 R220">
+      <img src="images/arm2.jpg" alt="Arm Waxing">
       <h3>Arms (Half / Full)</h3>
       <p>R180 – R220</p>
     </div>
 
-    <div class="service-card">
-      <img src="images/nails_service1.jpg" alt="Leg Waxing">
+    <div class="service-card" data-service="legs half 3/4 full waxing R220 R300">
+      <img src="images/Leg_Waxing_grande.jpg" alt="Leg Waxing">
       <h3>Legs (Half / ¾ / Full)</h3>
       <p>R220 – R300</p>
     </div>
 
-     <div class="service-card">
-      <img src="images/nails_service1.jpg" alt="Leg Waxing">
+     <div class="service-card" data-service="ear nose waxing R90">
+      <img src="images/Ear.jpg" alt="Leg Waxing">
       <h3>Ear/Nose</h3>
       <p>90</p>
 
@@ -133,6 +133,44 @@
 </section>
 
 
+
+
+<!-- SEARCH SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const params = new URLSearchParams(window.location.search);
+    let query = params.get('q');
+    if(!query) return;
+
+    query = query.trim().toLowerCase();
+    const cards = document.querySelectorAll('.service-card');
+
+    let found = false;
+
+    cards.forEach(card => {
+        const keywords = card.dataset.service.toLowerCase();
+        const queryWords = query.split(" ");
+
+        let match = queryWords.every(word => keywords.includes(word));
+
+        if(match) {
+            card.style.display = 'block';
+            if(!found) {
+                card.scrollIntoView({behavior: 'smooth', block: 'center'});
+                found = true;
+                card.style.border = "2px solid #ff69b4"; // highlight
+                card.style.padding = "5px";
+            }
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    if(!found) {
+        document.querySelector('.services-grid').innerHTML = `<p style="text-align:center;">No matching service found for "${query}"</p>`;
+    }
+});
+</script>
 </body>
 </html>
 
