@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <title>Beauty Services | Epitome Beauty Salon</title>
+  <title>Lashes | Epitome Beauty Salon</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- CSS -->
   <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <!-- HEADER / NAV -->
   <header>
@@ -28,113 +28,106 @@
           <li><a href="contact.html">Contact</a></li>
           <li><a href="appointment.html">Appointment</a></li>
         </ul>
-
-        <div class="nav-icons">
-          <div class="menu-btn">
-            <span class="lnr lnr-menu"></span>
-          </div>
-          <span class="lnr lnr-heart"></span>
-          <span class="lnr lnr-cart"></span>
-        </div>
       </div>
     </nav>
   </header>
 
   <!--HERO SECTION -->
 
-<section class="service-hero lashes-hero">
-  <div class="hero-overlay"></div> <!-- dark overlay for readability -->
-  <div class="hero-content left-text">
-    <h1>OUR LASHES SERVICE</h1>
-    <p>Enhance your eyes with beautiful, professionally applied lashes</p>
-    <p>
-      At Epitome Beauty Salon, we specialize in creating stunning lashes that elevate your natural beauty. 
-      Our services include cluster fills, classic individual lashes, and eyelash removal, all designed to give you a flawless look.
-    </p>
-    <p>
-      Our skilled technicians use high-quality products to ensure your lashes are long-lasting, comfortable, and perfect for any occasion—whether everyday glamour or a special event.
-    </p>
-    <a href="services.html" class="back-btn">← Go Back</a>
-  </div>
-</section>
+  <section class="service-hero lashes-hero">
+    <div class="hero-overlay"></div> <!-- dark overlay for readability -->
+    <div class="hero-content left-text">
+      <h1>OUR LASHES SERVICE</h1>
+      <p>Enhance your eyes with beautiful, professionally applied lashes</p>
+      <p>
+        At Epitome Beauty Salon, we specialize in creating stunning lashes that elevate your natural beauty.
+        Our services include cluster fills, classic individual lashes, and eyelash removal, all designed to give you a
+        flawless look.
+      </p>
+      <p>
+        Our skilled beauty technicians use high-quality natural products to ensure your lashes are long-lasting,
+        comfortable, and perfect for any occasion.
+      </p>
+      <a href="services.html" class="back-btn">← Go Back</a>
+    </div>
+  </section>
 
 
 
   <section class="service-content">
-  <h2>OUR BEAUTY TREATMENTS & PRICES</h2>
+    <h2>LASHES TREATMENTS & PRICES</h2>
 
-  <div class="services-grid">
+    <div class="services-grid">
 
-    <!-- Nails / Waxing Services -->
-    <div class="service-card" data-service="cluster fill lashes R300">
-      <img src="images/cluster_fill Lashes.jpg" alt="Acrylic Tips">
-      <h3>Cluster fill</h3>
-      <p>R300</p>
+      <!-- Nails / Waxing Services -->
+      <div class="service-card" data-service="cluster fill lashes R300">
+        <img src="images/cluster_fill Lashes.jpg" alt="Acrylic Tips">
+        <h3>Cluster fill</h3>
+        <p>R300</p>
+      </div>
+
+      <div class="service-card" data-service="cluster lashes R350">
+        <img src="images/cluster.jpg" alt="Overlay">
+        <h3>Cluster Lashes</h3>
+        <p>R350</p>
+      </div>
+
+      <div class="service-card" data-service="eyelash removal R120">
+        <img src="images/lash_remove.jpg" alt="Under Arm">
+        <h3>Eyelash Removal</h3>
+        <p>R120</p>
+      </div>
+
+      <div class="service-card" data-service="classic individual lashes R450">
+        <img src="images/classic.png" alt="Gel Toes">
+        <h3>Classic individual lashes</h3>
+        <p>R450</p>
+      </div>
+
+      <div class="service-card" data-service="classic lashes fill R350">
+        <img src="images/classic full.jpg" alt="Gel soak off">
+        <h3>Classic lashes fill</h3>
+        <p>R350 </p>
+      </div>
+
     </div>
 
-    <div class="service-card" data-service="cluster lashes R350">
-      <img src="images/cluster.jpg" alt="Overlay">
-      <h3>Cluster Lashes</h3>
-      <p>R350</p>
-    </div>
+    <a href="appointment.html" class="book-btn">Book Appointment</a>
+  </section>
 
-    <div class="service-card" data-service="eyelash removal R120" >
-      <img src="images/lash_remove.jpg" alt="Under Arm">
-      <h3>Eyelash Removal</h3>
-      <p>R120</p>
-    </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const params = new URLSearchParams(window.location.search);
+      let query = params.get('q');
+      if (!query) return;
 
-    <div class="service-card" data-service="classic individual lashes R450">
-      <img src="images/classic.png" alt="Gel Toes">
-      <h3>Classic individual lashes</h3>
-      <p>R450</p>
-    </div>
+      query = query.trim().toLowerCase();
+      const cards = document.querySelectorAll('.service-card');
 
-    <div class="service-card"  data-service="classic lashes fill R350">
-      <img src="images/classic full.jpg" alt="Gel soak off">
-      <h3>Classic lashes fill</h3>
-      <p>R350 </p>
-    </div>
+      let found = false;
 
-  </div>
-
-  <a href="appointment.html" class="book-btn">Book Appointment</a>
-</section>
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    const params = new URLSearchParams(window.location.search);
-    let query = params.get('q');
-    if(!query) return;
-
-    query = query.trim().toLowerCase();
-    const cards = document.querySelectorAll('.service-card');
-
-    let found = false;
-
-    cards.forEach(card => {
+      cards.forEach(card => {
         const keywords = card.dataset.service.toLowerCase();
         const queryWords = query.split(" ");
 
         // check if all words in query exist in keywords
         let match = queryWords.every(word => keywords.includes(word));
 
-        if(match) {
-            card.style.display = 'block';
-            if(!found) {
-                card.scrollIntoView({behavior: 'smooth', block: 'center'});
-                found = true;
-                card.style.border = "2px solid #ff69b4"; // highlight
-                card.style.padding = "5px";
-            }
+        if (match) {
+          card.style.display = 'block';
+          if (!found) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            found = true;
+            card.style.border = "2px solid #ff69b4"; // highlight
+            card.style.padding = "5px";
+          }
         } else {
-            card.style.display = 'none';
+          card.style.display = 'none';
         }
-    });
+      });
 
-    if(!found) {
+      if (!found) {
         document.querySelector('.services-grid').innerHTML = `<p style="text-align:center;">No matching service found for "${query}"</p>`;
-    }
-});
-</script>
-
+      }
+    });
+  </script>
